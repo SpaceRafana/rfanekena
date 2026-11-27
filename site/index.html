@@ -1,10 +1,11 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fanekena — Designer graphique</title><meta name="description" content="Portfolio de Fanekena, designer graphique : posts, stories, carrousels et Reels pour les réseaux sociaux."><link rel="icon" href="/favicon.svg"><meta property="og:title" content="Fanekena — Designer graphique"><meta property="og:description" content="Posts, stories et Reels qui font arrêter le scroll."><meta property="og:image" content="https://rfanekena.netlify.app/og.jpg"><meta property="og:type" content="website">
+<link rel="preload" href="/fonts/arcade.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/codec-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/codec-bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/codec-ultra.woff2" as="font" type="font/woff2" crossorigin><title>Fanekena — Designer graphique</title><meta name="description" content="Portfolio de Fanekena, designer graphique : posts, stories, carrousels et Reels pour les réseaux sociaux."><link rel="icon" href="/favicon.svg"><meta property="og:title" content="Fanekena — Designer graphique"><meta property="og:description" content="Posts, stories et Reels qui font arrêter le scroll."><meta property="og:image" content="https://rfanekena.netlify.app/og.jpg"><meta property="og:type" content="website">
 <style>
-@font-face{font-family:codec;src:url(/fonts/codec-regular.woff2)}
-@font-face{font-family:codec;font-weight:700;src:url(/fonts/codec-bold.woff2)}
-@font-face{font-family:codec;font-weight:900;src:url(/fonts/codec-ultra.woff2)}
-@font-face{font-family:arcade;src:url(/fonts/arcade.woff2)}
+@font-face{font-family:codec;src:url(/fonts/codec-regular.woff2);font-display:block}
+@font-face{font-family:codec;font-weight:700;src:url(/fonts/codec-bold.woff2);font-display:block}
+@font-face{font-family:codec;font-weight:900;src:url(/fonts/codec-ultra.woff2);font-display:block}
+@font-face{font-family:arcade;src:url(/fonts/arcade.woff2);font-display:block}
+.hero .in{opacity:0;transition:opacity .5s}html.fl .hero .in{opacity:1}
 :root{--g:#aac624;--bk:#0e0e0e;--gr:#2f2f2f;
 --f2:13px;--f3:16px;--f4:26px;--f5:42px;--f6:68px;--f7:110px;
 --s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;--s7:144px}
@@ -31,7 +32,7 @@ h2{font:900 var(--f6)/1 codec;text-transform:uppercase;margin-top:var(--s2)}
 .hero .in{position:relative}
 .hi{display:inline-block;font-family:arcade;background:#fff;color:var(--bk);padding:var(--s1) var(--s2);border-radius:8px;transform:rotate(-3deg)}
 .name{display:flex;justify-content:center;margin-top:var(--s3)}
-.name span{font:400 clamp(48px,10.4vw,178px)/1 arcade;color:var(--g);letter-spacing:.02em;text-shadow:0 .06em 0 #5c6b12;display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s;animation:drop .9s cubic-bezier(.3,1.5,.5,1) backwards}
+.name span{font:400 clamp(48px,10.4vw,178px)/1 arcade;color:var(--g);letter-spacing:.02em;text-shadow:0 .06em 0 #5c6b12;display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s}
 .name span:hover{transform:translateY(-.12em) rotate(-6deg);color:#fff}
 @keyframes drop{from{transform:translateY(-1.2em);opacity:0}}
 .hero .lead{margin:var(--s4) auto 0}
@@ -269,9 +270,10 @@ footer{display:flex;justify-content:space-between;padding:var(--s4) var(--s5);co
 <div class="lbx" id="lbx"><button aria-label="Fermer" id="close">×</button><video id="big" controls playsinline></video></div>
 
 <script>
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add("fl"));setTimeout(()=>document.documentElement.classList.add("fl"),2500);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* name letters */
-const nm=$('#name');nm.innerHTML=[...nm.textContent].map((c,i)=>`<span style="animation-delay:${i*.06}s">${c}</span>`).join('');
+const nm=$('#name');nm.innerHTML=[...nm.textContent].map((c,i)=>`<span>${c}</span>`).join('');
 /* glow follows pointer, parallax */
 $('#hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();$('#glow').style.setProperty('--mx',(e.clientX-r.left)+'px');$('#glow').style.setProperty('--my',(e.clientY-r.top)+'px')});
 addEventListener('scroll',()=>{const y=scrollY;$('#hero').style.setProperty('--sy',y);$('#prog').style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
