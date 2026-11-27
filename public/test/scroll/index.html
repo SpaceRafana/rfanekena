@@ -1,0 +1,278 @@
+<!doctype html><html lang="fr"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fanekena — Designer graphique</title>
+<style>
+@font-face{font-family:codec;src:url(/fonts/codec-regular.woff2)}
+@font-face{font-family:codec;font-weight:700;src:url(/fonts/codec-bold.woff2)}
+@font-face{font-family:codec;font-weight:900;src:url(/fonts/codec-ultra.woff2)}
+@font-face{font-family:arcade;src:url(/fonts/arcade.woff2)}
+:root{--g:#aac624;--bk:#0e0e0e;--gr:#2f2f2f;
+--f2:13px;--f3:16px;--f4:26px;--f5:42px;--f6:68px;--f7:110px;
+--s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;--s7:144px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:#fff;font:16px/1.618 codec,sans-serif;overflow-x:hidden}
+img,video{display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.k{font-family:arcade;color:var(--g);font-size:var(--f2);letter-spacing:.25em}
+h2{font:900 var(--f6)/1 codec;text-transform:uppercase;margin-top:var(--s2)}
+.lead{font-size:var(--f4);line-height:1.382;color:#e6e6e6;max-width:24em}
+.txt{color:#bdbdbd;max-width:670px}
+.btn{display:inline-flex;align-items:center;gap:var(--s1);white-space:nowrap;background:var(--g);color:var(--bk);font-weight:700;padding:var(--s2) var(--s4);border-radius:999px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 13px 34px rgb(170 198 36/30%)}
+.btn.o{background:transparent;color:#fff;border:1px solid #555}
+.wrap{max-width:1296px;margin:auto;padding:0 var(--s5)}
+
+/* progress bar */
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--g);width:0;z-index:60}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:var(--s6) var(--s3)}
+.hero .bg{position:absolute;inset:-10%;background:url(/media/d093aba62900.webp) center/cover;opacity:.3;transform:translateY(calc(var(--sy,0)*.3px)) scale(1.1)}
+.hero .glow{position:absolute;width:610px;height:610px;border-radius:50%;background:radial-gradient(circle,rgb(170 198 36/22%),transparent 62%);left:var(--mx,50%);top:var(--my,40%);translate:-50% -50%;transition:left .6s ease-out,top .6s ease-out;pointer-events:none}
+.hero .in{position:relative}
+.hi{display:inline-block;font-family:arcade;background:#fff;color:var(--bk);padding:var(--s1) var(--s2);border-radius:8px;transform:rotate(-3deg)}
+.name{display:flex;justify-content:center;margin-top:var(--s3)}
+.name span{font:400 clamp(48px,10.4vw,178px)/1 arcade;color:var(--g);letter-spacing:.02em;text-shadow:0 .06em 0 #5c6b12;display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s;animation:drop .9s cubic-bezier(.3,1.5,.5,1) backwards}
+.name span:hover{transform:translateY(-.12em) rotate(-6deg);color:#fff}
+@keyframes drop{from{transform:translateY(-1.2em);opacity:0}}
+.hero .lead{margin:var(--s4) auto 0}
+.hero .lead b{color:var(--g)}
+.cta{display:flex;gap:var(--s2);justify-content:center;flex-wrap:wrap;margin-top:var(--s4)}
+.gif{position:absolute;width:178px;right:8%;top:16%;border-radius:13px;border:3px solid #fff;transform:rotate(8deg) translateY(calc(var(--sy,0)*-.15px));box-shadow:0 21px 55px rgb(0 0 0/60%)}
+.tools{display:flex;gap:var(--s2);justify-content:center;margin-top:var(--s5);flex-wrap:wrap}
+.tool{display:flex;align-items:center;gap:var(--s1);padding:6px var(--s2) 6px 6px;border-radius:999px;background:#171717;border:1px solid #2c2c2c;font-size:var(--f2);transition:transform .3s,border-color .3s}
+.tool:hover{transform:translateY(-4px);border-color:var(--g)}
+.tool img{width:26px;height:26px;object-fit:contain;border-radius:6px}
+.down{position:absolute;bottom:var(--s4);left:50%;translate:-50% 0;font-size:var(--f2);color:#999;letter-spacing:.3em;text-align:center}
+.down i{display:block;width:2px;height:34px;margin:var(--s1) auto 0;background:linear-gradient(var(--g),transparent);animation:dn 1.6s infinite}
+@keyframes dn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== MARQUEE ===== */
+.mq{border-block:1px solid #262626;overflow:hidden;padding:var(--s3) 0;background:#111}
+.mq div{display:flex;gap:var(--s5);width:max-content;animation:mq 30s linear infinite;font:400 var(--f4)/1 arcade;color:#3a3a3a;white-space:nowrap}
+.mq b{color:var(--g);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== ABOUT ===== */
+.about{padding:var(--s7) 0;display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s5);align-items:end}
+.about .lead{margin-top:var(--s4);max-width:none}
+.stats{display:grid;gap:var(--s2)}
+.stat{display:grid;grid-template-columns:minmax(2.4em,max-content) 1fr;align-items:baseline;gap:var(--s2);border-bottom:1px solid #2a2a2a;padding:var(--s2) 0}
+.stat b{font:900 var(--f5)/1 codec;color:var(--g)}.stat b.sm{font-size:var(--f4)}
+.stat span{color:#bbb}
+
+/* ===== STORY (sticky phone) ===== */
+.story{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.steps .step{min-height:89vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.steps .step.on{opacity:1}
+.steps .step:first-child{min-height:70vh}
+.step .num{font:400 var(--f5)/1 arcade;color:var(--g)}
+.step h3{font:900 var(--f5)/1.118 codec;margin-top:var(--s3)}
+.step p{color:#bdbdbd;margin-top:var(--s3);max-width:26em}
+.step .tags{display:flex;gap:var(--s1);margin-top:var(--s3);flex-wrap:wrap}
+.step .tags span{font-size:var(--f2);border:1px solid #3a3a3a;border-radius:999px;padding:2px var(--s2);color:#ccc}
+.step .mimg{display:none}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.phone{position:relative;width:min(340px,30vw);aspect-ratio:9/18.6;border-radius:47px;background:#050505;padding:11px;box-shadow:0 0 0 2px #333,0 0 0 8px #151515,0 55px 144px rgb(0 0 0/70%),0 0 144px rgb(170 198 36/12%);transform:rotate(var(--rot,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.phone:before{content:"";position:absolute;top:21px;left:50%;translate:-50% 0;width:89px;height:24px;border-radius:13px;background:#050505;z-index:3}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#111}
+.screen .ig{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(34px) scale(.98);transition:opacity .6s,transform .6s}
+.screen .ig.on{opacity:1;transform:none}
+.ig .top{display:flex;align-items:center;gap:var(--s1);padding:55px var(--s2) var(--s1);font-size:12px}
+.ig .top img{width:28px;height:28px;border-radius:50%;background:#0e0e0e;padding:3px;object-fit:contain;border:2px solid var(--g)}
+.ig .top b{font-weight:700}
+.ig .top small{display:block;color:#888;font-size:10px;line-height:1.2}
+.ig .media{flex:1;display:grid;place-items:center;background:#000;overflow:hidden}
+.ig .media img{width:100%;height:100%;object-fit:contain}
+.ig .bar{display:flex;gap:var(--s2);padding:var(--s2);font-size:20px}
+.ig .bar .h{transition:transform .3s}
+.ig.on .bar .h{animation:like 1.4s .8s both}
+@keyframes like{30%{transform:scale(1.4);color:#ff3b5c}100%{color:#ff3b5c}}
+.ig .cap{padding:0 var(--s2) var(--s3);font-size:12px;color:#ccc;line-height:1.5}
+.ig .cap b{color:#fff}
+.dots{display:flex;gap:4px;justify-content:center;padding-top:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#444}.dots i:first-child{background:var(--g)}
+.ig .media.pan{place-items:stretch;justify-items:start}.ig .media.pan img{width:auto;max-width:none;height:100%;object-fit:cover;animation:pn 9s ease-in-out infinite alternate}@keyframes pn{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(calc(-100% + 318px))}}
+.slide{display:flex;width:300%;height:100%;animation:sl 6s infinite}
+.slide img{width:33.333%!important;object-fit:cover!important}
+@keyframes sl{0%,28%{transform:none}33%,61%{transform:translateX(-33.333%)}66%,95%{transform:translateX(-66.666%)}}
+
+/* ===== REELS ===== */
+.reels{padding:var(--s7) 0 0}
+.vtexts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-top:var(--s5)}
+.vtexts h3{font:400 var(--f3)/1.2 arcade;color:var(--g);text-transform:uppercase;display:flex;gap:var(--s1);align-items:center;margin-bottom:var(--s2)}
+.vtexts h3 img{width:24px;height:24px;border-radius:5px;background:#000}
+.vtexts p{color:#cfcfcf}.vtexts a{color:var(--g);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:21px;overflow:hidden;background:#111;cursor:pointer;transform:translateY(calc(var(--o,0)*1px));box-shadow:0 34px 55px rgb(0 0 0/50%);transition:box-shadow .3s}
+.reel:nth-child(even){--o:55}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/80%))}
+.reel .tg{position:absolute;top:var(--s2);left:var(--s2);z-index:2;background:var(--g);color:var(--bk);font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px}
+.reel .lb{position:absolute;left:var(--s2);right:var(--s2);bottom:var(--s2);z-index:2;display:flex;align-items:center;justify-content:space-between;font-size:var(--f2)}
+.reel .lb i{width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/18%);backdrop-filter:blur(6px);display:grid;place-items:center;font-style:normal;font-size:14px;transition:background .3s}
+.reel:hover .lb i{background:var(--g);color:var(--bk)}
+.reel:hover{box-shadow:0 34px 89px rgb(170 198 36/20%)}
+.hint{text-align:center;color:#888;font-size:var(--f2);margin-top:var(--s6)}
+/* lightbox */
+.lbx{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/92%);display:none;place-items:center;padding:var(--s3)}
+.lbx.on{display:grid}
+.lbx video{max-height:86vh;max-width:100%;border-radius:21px}
+.lbx button{position:absolute;top:var(--s3);right:var(--s3);width:55px;height:55px;border-radius:50%;background:#fff;color:var(--bk);font-size:var(--f4);line-height:1}
+
+/* ===== CONTACT chat ===== */
+.ct{padding:var(--s7) 0 var(--s6)}
+.chat{max-width:670px;margin:var(--s5) auto 0;display:flex;flex-direction:column;gap:var(--s2)}
+.msg{max-width:80%;padding:var(--s2) var(--s3);border-radius:21px 21px 21px 6px;background:#1d1d1d;font-size:var(--f3);line-height:1.5;opacity:0;transform:translateY(21px) scale(.96);transform-origin:left bottom;transition:opacity .5s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.msg.me{align-self:flex-end;background:var(--g);color:var(--bk);border-radius:21px 21px 6px 21px;transform-origin:right bottom}
+.msg.show{opacity:1;transform:none}
+.who{display:flex;align-items:center;gap:var(--s1);font-size:var(--f2);color:#888}
+.who img{width:28px;height:28px;border-radius:50%;background:#1d1d1d;border:1px solid var(--g);padding:3px}
+.typing{display:inline-flex;gap:4px;padding:var(--s2) var(--s3);background:#1d1d1d;border-radius:21px;opacity:0;transition:opacity .3s}
+.typing.show{opacity:1}
+.typing i{width:7px;height:7px;border-radius:50%;background:#888;animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-5px);background:var(--g)}}
+.replies{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4);opacity:0;transform:translateY(21px);transition:.6s}
+.replies.show{opacity:1;transform:none}
+.replies a{display:flex;flex-direction:column;align-items:center;gap:var(--s1);text-align:center;padding:var(--s3) var(--s2);border-radius:21px;background:#161616;border:1px solid #2c2c2c;font-size:var(--f2);transition:.3s}
+.replies a:hover{border-color:var(--g);transform:translateY(-4px)}
+.replies a b{font-size:var(--f3)}
+.replies a .ic{width:55px;height:55px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.replies a .ic img,.replies a .ic svg{width:26px;height:26px}
+footer{display:flex;justify-content:space-between;padding:var(--s4) var(--s5);color:#666;font-size:var(--f2);border-top:1px solid #222}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* ===== mobile ===== */
+@media (max-width:860px){
+ .wrap{padding:0 var(--s3)}h2{font-size:var(--f5)}.lead{font-size:21px}
+ .gif{width:110px;right:4%;top:9%}
+ .about{grid-template-columns:1fr;padding:var(--s6) 0}
+ .story{grid-template-columns:1fr}.stage{display:none}
+ .steps .step,.steps .step:first-child{min-height:auto;opacity:1;padding:var(--s5) 0}
+ .step .mimg{display:block;margin-top:var(--s4);border-radius:21px;overflow:hidden;box-shadow:0 34px 55px rgb(0 0 0/50%)}
+ .step .mimg img{width:100%}
+ .step h3{font-size:var(--f4)}
+ .vtexts{grid-template-columns:1fr;gap:var(--s4)}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--s3)*-1);padding:0 var(--s3) var(--s3)}
+ .reel{flex:0 0 62%;scroll-snap-align:center;--o:0!important}
+ .hint{margin-top:var(--s2)}
+ .replies{grid-template-columns:1fr}.replies a{flex-direction:row;text-align:left}
+ .replies a .ic{width:42px;height:42px;flex:none}
+ footer{padding:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.msg,.replies{opacity:1;transform:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+
+<section class="hero" id="hero">
+ <div class="bg"></div><div class="glow" id="glow"></div>
+ <img class="gif" src="/media/93bae155e8df.gif" alt="">
+ <div class="in">
+  <span class="hi">SALUT ! MOI C'EST</span>
+  <h1 class="name" id="name" aria-label="Fanekena">FANEKENA</h1>
+  <p class="lead">Designer graphique. Posts, stories, carrousels &amp; Reels <b>qui font arrêter le scroll.</b></p>
+  <div class="cta"><a class="btn" href="#projets">Voir mon travail ↓</a><a class="btn o" href="#contact">Me contacter</a></div>
+  <div class="tools">
+   <span class="tool"><img src="/media/ccf093fef4e7.svg" alt="">Canva</span>
+   <span class="tool"><img src="/media/ccdc8000eefd.webp" alt="">Photoshop</span>
+   <span class="tool"><img src="/media/cf878bf94d74.webp" alt="">Illustrator</span>
+   <span class="tool"><img src="/media/d128b33ea4e4.webp" alt="" style="background:#000">CapCut</span>
+  </div>
+ </div>
+ <div class="down">DÉFILE<i></i></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+ <span>POSTS <b>✦</b></span><span>STORIES <b>✦</b></span><span>CARROUSELS <b>✦</b></span><span>REELS <b>✦</b></span><span>MOTION <b>✦</b></span><span>SOIN DE TOI <b>✦</b></span>
+ <span>POSTS <b>✦</b></span><span>STORIES <b>✦</b></span><span>CARROUSELS <b>✦</b></span><span>REELS <b>✦</b></span><span>MOTION <b>✦</b></span><span>SOIN DE TOI <b>✦</b></span>
+</div></div>
+
+<div class="wrap">
+ <section class="about rv">
+  <div><div class="k">À PROPOS</div><h2>Le designer</h2>
+   <p class="lead">La création visuelle est ma passion, avec 2 ans d'expérience en design graphique et en gestion de contenus digitaux. Titulaire d'une licence en communication audiovisuelle et numérique.</p></div>
+  <div class="stats">
+   <div class="stat"><b data-n="2">0</b><span>ans en design graphique &amp; contenus digitaux</span></div>
+   <div class="stat"><b data-n="4">0</b><span>outils : Canva, Photoshop, Illustrator, CapCut</span></div>
+   <div class="stat"><b class="sm">Licence</b><span> communication audiovisuelle &amp; numérique</span></div>
+  </div>
+ </section>
+
+ <section id="projets">
+  <div class="rv"><div class="k">01 / IMAGES</div><h2>Mes projets</h2>
+   <p class="txt" style="margin-top:var(--s3)">Création de contenus engageants (posts, stories, carrousels) pour la marque de soins naturels Soin de Toi. Réalisés avec Canva, Adobe Illustrator et Photoshop pour un rendu impactant, cohérent et optimisé pour l'engagement.</p></div>
+  <div class="story">
+   <div class="steps">
+    <article class="step on" data-s="0"><div class="num">01</div><h3>Bon Fet Kaf</h3><p>Visuel événementiel pour Soin de Toi : couleurs festives, typo manuscrite et composition dense pour capter l'œil dès la première seconde.</p><div class="tags"><span>Post 1080×1080</span><span>Photoshop</span></div><div class="mimg"><img src="/media/3c485b3c28c1.webp" alt="Bon Fet Kaf, visuel événementiel Soin de Toi"></div></article>
+    <article class="step" data-s="1"><div class="num">02</div><h3>Story Huile de Jojoba</h3><p>Format vertical plein écran : un message clair, le produit en héros et l'adresse du site pour passer à l'action.</p><div class="tags"><span>Story 1080×1920</span><span>Canva</span></div><div class="mimg"><img src="/media/07ee197ad7e3.webp" alt="Story Soin de Toi"></div></article>
+    <article class="step" data-s="2"><div class="num">03</div><h3>Carrousel produit</h3><p>Une publication en plusieurs images qui se lit comme une histoire : accroche, bénéfices, puis appel à l'action.</p><div class="tags"><span>Carrousel</span><span>Canva · Illustrator</span></div><div class="mimg"><img src="/media/84a3a380c388.webp" alt="Carrousel Soin de Toi"></div></article>
+    <article class="step" data-s="3"><div class="num">04</div><h3>Figue de Barbarie</h3><p>Visuel produit : palette tirée du fruit, bénéfices en deux lignes, lisible même en petite vignette dans le fil.</p><div class="tags"><span>Post 1080×1080</span><span>Photoshop</span></div><div class="mimg"><img src="/media/eb77ee5229cd.webp" alt="Post produit Soin de Toi"></div></article>
+   </div>
+   <div class="stage"><div class="phone" id="phone"><div class="screen">
+    <div class="ig on"><div class="top"><img src="/media/5961441c4c01.webp" alt=""><div><b>soindetoi</b><small>Design : Fanekena</small></div></div><div class="media"><img src="/media/3c485b3c28c1.webp" alt=""></div><div class="bar"><span class="h">♥</span><span>💬</span><span>➤</span></div><div class="cap"><b>soindetoi</b> Bon Fet Kaf à tous ! 🎉</div></div>
+    <div class="ig"><div class="top"><img src="/media/5961441c4c01.webp" alt=""><div><b>soindetoi</b><small>Story</small></div></div><div class="media" style="background:#0a2a1a"><img src="/media/07ee197ad7e3.webp" alt="" style="object-fit:cover"></div></div>
+    <div class="ig"><div class="top"><img src="/media/5961441c4c01.webp" alt=""><div><b>soindetoi</b><small>Carrousel · 3 images</small></div></div><div class="media"><img src="/media/84a3a380c388.webp" alt=""></div><div class="dots"><i></i><i></i><i></i></div><div class="bar"><span class="h">♥</span><span>💬</span><span>➤</span></div><div class="cap"><b>soindetoi</b> Glisse pour découvrir 👉</div></div>
+    <div class="ig"><div class="top"><img src="/media/5961441c4c01.webp" alt=""><div><b>soindetoi</b><small>Design : Fanekena</small></div></div><div class="media"><img src="/media/eb77ee5229cd.webp" alt=""></div><div class="bar"><span class="h">♥</span><span>💬</span><span>➤</span></div><div class="cap"><b>soindetoi</b> Régénération naturelle 🌵</div></div>
+   </div></div></div>
+  </div>
+ </section>
+
+ <section class="reels rv" id="videos">
+  <div class="k">02 / VIDÉOS</div><h2>Reels &amp; vidéos</h2>
+  <div class="vtexts">
+   <div><h3>Vidéos + <img src="/media/ccf093fef4e7.svg" alt="Canva"><img src="/media/d128b33ea4e4.webp" alt="CapCut"></h3><p>Conception et montage de vidéos promotionnelles (Reels, posts carrés) pour présenter les produits et booster le marketing digital. Réalisées en combinant Canva pour le design graphique et CapCut pour le montage fluide et dynamique.</p></div>
+   <div><h3>Vidéos personnelles</h3><p>Montages vidéos lifestyle et créatifs personnels (aventures, moments nature) réalisés avec CapCut. Publiés sur <a href="https://app.getlee.co/media/68f1445516fdf9d517c7e3d6:68f1338cdfc4b89d1c6632e6" target="_blank" rel="noopener">Cheelee</a> pour partager des vibes authentiques et explorer le storytelling vidéo.</p></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="hint">Les vidéos se lancent toutes seules, sans le son. Touche-en une pour la voir en grand avec le son.</p>
+ </section>
+
+ <section class="ct" id="contact">
+  <div class="rv" style="text-align:center"><div class="k">03 / CONTACT</div><h2>On discute ?</h2></div>
+  <div class="chat" id="chat">
+   <div class="who"><img src="/media/5961441c4c01.webp" alt="">Fanekena · en ligne</div>
+   <div class="msg">Salut ! 👋</div>
+   <div class="msg">Envie de transformer une idée en visuel qui claque ?</div>
+   <div class="msg">Ou juste de papoter design, café malgache, ou politique ? 😄</div>
+   <div class="msg me">Pourquoi pas !</div>
+   <div class="msg">Je suis à l'écoute, même pour les discussions 100 % conviviales sans brief ni deadline !</div>
+   <div class="typing" id="typing"><i></i><i></i><i></i></div>
+   <div class="replies" id="replies">
+    <a href="https://wa.me/261324681948" target="_blank" rel="noopener"><span class="ic"><img src="/media/9677284232e0.svg" alt=""></span><span><b>WhatsApp</b><br>+261 32 46 819 48</span></a>
+    <a href="tel:+261324681948"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.4-.6 1.8 4-1.5 1.5a12 12 0 005.7 5.7l1.5-1.5 4 1.8-.6 2.4a2.4 2.4 0 01-2.4 1.7A14.3 14.3 0 014.9 5.9a2.4 2.4 0 011.7-2.4z" fill="#0e0e0e"/></svg></span><span><b>Appeler</b><br>+261 32 46 819 48</span></a>
+    <a href="mailto:fanekena.f12@gmail.com"><span class="ic"><img src="/media/c878bad89167.webp" alt=""></span><span><b>E-mail</b><br>fanekena.f12@gmail.com</span></a>
+   </div>
+  </div>
+ </section>
+</div>
+<footer><span>© 2026 Fanekena</span><span style="font-family:arcade;color:var(--g)">FK + DESIGN</span></footer>
+
+<div class="lbx" id="lbx"><button aria-label="Fermer" id="close">×</button><video id="big" controls playsinline></video></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* name letters */
+const nm=$('#name');nm.innerHTML=[...nm.textContent].map((c,i)=>`<span style="animation-delay:${i*.06}s">${c}</span>`).join('');
+/* glow follows pointer, parallax */
+$('#hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();$('#glow').style.setProperty('--mx',(e.clientX-r.left)+'px');$('#glow').style.setProperty('--my',(e.clientY-r.top)+'px')});
+addEventListener('scroll',()=>{const y=scrollY;$('#hero').style.setProperty('--sy',y);$('#prog').style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(x=>io.observe(x));
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.n;let i=0;const t=setInterval(()=>{b.textContent=++i;if(i>=n)clearInterval(t)},260);co.unobserve(b)}));$$('.stat b[data-n]').forEach(b=>co.observe(b));
+/* sticky phone steps */
+const igs=$$('.ig'),steps=$$('.step');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=+e.target.dataset.s;steps.forEach(x=>x.classList.toggle('on',x==e.target));igs.forEach((g,k)=>g.classList.toggle('on',k==s));$('#phone').style.setProperty('--rot',(s%2?3:-3)+'deg')}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>so.observe(s));
+/* reels */
+const V=[{src:'/media/234cabd624c3.mp4',p:'/media/35fe016ec454.webp',t:'Promo',l:'Huile de Moringa'},{src:'/media/7779e9229847.mp4',p:'/media/25189e6e5cd3.webp',t:'Promo',l:'Reel produit'},{src:'/media/6fcae19bbf1b.mp4',p:'/media/8a5bb4c5e33d.webp',t:'Perso',l:'Lifestyle'},{src:'/media/227b7f558900.mp4',p:'/media/c7a917088a63.webp',t:'Perso',l:'Nature'}];
+const grid=$('#grid');V.forEach(v=>{const d=document.createElement('div');d.className='reel';d.innerHTML=`<img src="${v.p}" alt=""><video muted loop playsinline preload="none" poster="${v.p}" src="${v.src}"></video><span class="tg">${v.t}</span><div class="lb"><span>${v.l}</span><i>⤢</i></div>`;d.onclick=()=>{$('#big').src=v.src;$('#lbx').classList.add('on');$('#big').play()};grid.appendChild(d)});
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}),{threshold:.6});$$('.reel').forEach(r=>vo.observe(r));
+const shut=()=>{$('#big').pause();$('#lbx').classList.remove('on')};$('#close').onclick=shut;$('#lbx').onclick=e=>{if(e.target.id=='lbx')shut()};addEventListener('keydown',e=>e.key=='Escape'&&shut());
+/* chat */
+const msgs=$$('.msg');let started=false;
+const cho=new IntersectionObserver(es=>{if(!es[0].isIntersecting||started)return;started=true;let i=0;const next=()=>{if(i<msgs.length){$('#typing').classList.add('show');setTimeout(()=>{$('#typing').classList.remove('show');msgs[i++].classList.add('show');setTimeout(next,reduce?0:350)},reduce?0:650)}else $('#replies').classList.add('show')};next()},{threshold:.25});cho.observe($('#chat'));
+</script>
+</body></html>
