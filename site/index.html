@@ -22,6 +22,17 @@ h2{font:900 var(--f6)/1 codec;text-transform:uppercase;margin-top:var(--s2)}
 .btn.o{background:transparent;color:#fff;border:1px solid #555}
 .wrap{max-width:1296px;margin:auto;padding:0 var(--s5)}
 
+
+.fl3{position:absolute;inset:0;pointer-events:none;perspective:1000px}
+.t3{position:absolute;left:var(--x);top:var(--y);width:var(--w,110px);height:var(--w,110px);transform-style:preserve-3d;translate:calc(var(--px,0)*var(--d,1)*1px) calc(var(--py,0)*var(--d,1)*1px);transition:translate .5s ease-out;filter:blur(var(--b,0))}
+.t3 .rot{position:absolute;inset:0;transform-style:preserve-3d;animation:flo var(--t,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes flo{0%{transform:translateY(-14px) rotateX(18deg) rotateY(-28deg) rotateZ(-8deg)}100%{transform:translateY(14px) rotateX(-12deg) rotateY(26deg) rotateZ(6deg)}}
+.t3 i{position:absolute;inset:0;border-radius:24%;background:var(--c);transform:translateZ(calc(var(--k)*-2px));filter:brightness(calc(.55 - var(--k)*.02))}
+.t3 .face{position:absolute;inset:0;border-radius:24%;background:var(--c);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 2px 0 rgb(255 255 255/35%),inset 0 -6px 14px rgb(0 0 0/35%)}
+.t3 .face img{width:64%;height:64%;object-fit:contain}
+.t3 .face:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(255 255 255/40%),transparent 45%);border-radius:inherit}
+.t3 .sh{position:absolute;left:10%;right:10%;bottom:-38%;height:16%;border-radius:50%;background:rgb(0 0 0/55%);filter:blur(10px);transform:rotateX(80deg)}
+.t3 .lbl{position:absolute;top:108%;left:50%;translate:-50% 0;font-size:12px;color:#bbb;white-space:nowrap;letter-spacing:.05em}
 /* progress bar */
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--g);width:0;z-index:60}
 
@@ -29,7 +40,7 @@ h2{font:900 var(--f6)/1 codec;text-transform:uppercase;margin-top:var(--s2)}
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:var(--s6) var(--s3)}
 .hero .bg{position:absolute;inset:-10%;background:url(/media/d093aba62900.webp) center/cover;opacity:.3;transform:translateY(calc(var(--sy,0)*.3px)) scale(1.1)}
 .hero .glow{position:absolute;width:610px;height:610px;border-radius:50%;background:radial-gradient(circle,rgb(170 198 36/22%),transparent 62%);left:var(--mx,50%);top:var(--my,40%);translate:-50% -50%;transition:left .6s ease-out,top .6s ease-out;pointer-events:none}
-.hero .in{position:relative}
+.hero .in{position:relative;z-index:2}
 .hi{display:inline-block;font-family:arcade;background:#fff;color:var(--bk);padding:var(--s1) var(--s2);border-radius:8px;transform:rotate(-3deg)}
 .name{display:flex;justify-content:center;margin-top:var(--s3)}
 .name span{font:400 clamp(48px,10.4vw,178px)/1 arcade;color:var(--g);letter-spacing:.02em;text-shadow:0 .06em 0 #5c6b12;display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s}
@@ -177,24 +188,27 @@ footer{display:flex;justify-content:space-between;padding:var(--s4) var(--s5);co
  .replies a .ic{width:42px;height:42px;flex:none}
  footer{padding:var(--s3)}
 }
+
+@media (max-width:860px){
+ .fl3 .t3{--w:62px!important}.fl3 .t3 .lbl{display:none}
+ #fl3>.t3:nth-child(1){--x:6%!important;--y:13%!important}
+ #fl3>.t3:nth-child(2){--x:74%!important;--y:76%!important}
+ #fl3>.t3:nth-child(3){--x:8%!important;--y:80%!important}
+ #fl3>.t3:nth-child(4){--x:42%!important;--y:5%!important}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.msg,.replies{opacity:1;transform:none}}
 </style></head><body>
 <div class="prog" id="prog"></div>
 
 <section class="hero" id="hero">
- <div class="bg"></div><div class="glow" id="glow"></div>
+ <div class="bg"></div><div class="fl3" id="fl3"><div class="t3" aria-hidden="true" style="--c:linear-gradient(135deg,#00c4cc,#7d2ae8);--x:8%;--y:22%;--w:130px;--d:1.6;--b:0;--t:6s"><div class="rot"><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><div class="face"><img src="/media/ccf093fef4e7.svg" alt=""></div></div><span class="lbl">Canva</span></div><div class="t3" aria-hidden="true" style="--c:#001e36;--x:70%;--y:62%;--w:150px;--d:2;--b:0;--t:7.5s"><div class="rot"><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><div class="face"><img src="/media/ccdc8000eefd.webp" alt=""></div></div><span class="lbl">Photoshop</span></div><div class="t3" aria-hidden="true" style="--c:#330000;--x:16%;--y:66%;--w:90px;--d:.8;--b:1.5px;--t:8s"><div class="rot"><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><div class="face"><img src="/media/cf878bf94d74.webp" alt=""></div></div><span class="lbl">Illustrator</span></div><div class="t3" aria-hidden="true" style="--c:#111;--x:87%;--y:40%;--w:100px;--d:1;--b:1px;--t:6.5s"><div class="rot"><i style="--k:12"></i><i style="--k:11"></i><i style="--k:10"></i><i style="--k:9"></i><i style="--k:8"></i><i style="--k:7"></i><i style="--k:6"></i><i style="--k:5"></i><i style="--k:4"></i><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><div class="face"><img src="/media/d128b33ea4e4.webp" alt=""></div></div><span class="lbl">CapCut</span></div></div><div class="glow" id="glow"></div>
  <img class="gif" src="/media/93bae155e8df.gif" alt="">
  <div class="in">
   <span class="hi">SALUT ! MOI C'EST</span>
   <h1 class="name" id="name" aria-label="Fanekena">FANEKENA</h1>
   <p class="lead">Designer graphique. Posts, stories, carrousels &amp; Reels <b>qui font arrêter le scroll.</b></p>
   <div class="cta"><a class="btn" href="#projets">Voir mon travail ↓</a><a class="btn o" href="#contact">Me contacter</a></div>
-  <div class="tools">
-   <span class="tool"><img src="/media/ccf093fef4e7.svg" alt="">Canva</span>
-   <span class="tool"><img src="/media/ccdc8000eefd.webp" alt="">Photoshop</span>
-   <span class="tool"><img src="/media/cf878bf94d74.webp" alt="">Illustrator</span>
-   <span class="tool"><img src="/media/d128b33ea4e4.webp" alt="" style="background:#000">CapCut</span>
-  </div>
+  
  </div>
  <div class="down">DÉFILE<i></i></div>
 </section>
@@ -286,6 +300,7 @@ const steps=$$('.step'),cards=$$('.card');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=+e.target.dataset.s;steps.forEach(x=>x.classList.toggle('on',x==e.target));cards.forEach((g,k)=>g.classList.toggle('on',k==s));$('#ring').style.setProperty('--s',s);$('#cur').textContent='0'+(s+1)}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>so.observe(s));
 $('#stage').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();$('#scene').style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*16);$('#scene').style.setProperty('--ty',-((e.clientY-r.top)/r.height-.5)*10)});
 cards[0].classList.add('on');
+document.getElementById('hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();$$('.t3').forEach(t=>{t.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-30);t.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-30)})});
 /* reels */
 const V=[{src:'/media/234cabd624c3.mp4',p:'/media/35fe016ec454.webp',t:'Promo',l:'Huile de Moringa'},{src:'/media/7779e9229847.mp4',p:'/media/25189e6e5cd3.webp',t:'Promo',l:'Reel produit'},{src:'/media/6fcae19bbf1b.mp4',p:'/media/8a5bb4c5e33d.webp',t:'Perso',l:'Lifestyle'},{src:'/media/227b7f558900.mp4',p:'/media/c7a917088a63.webp',t:'Perso',l:'Nature'}];
 const grid=$('#grid');V.forEach(v=>{const d=document.createElement('div');d.className='reel';d.innerHTML=`<img src="${v.p}" alt=""><video muted loop playsinline preload="none" poster="${v.p}" src="${v.src}"></video><span class="tg">${v.t}</span><div class="lb"><span>${v.l}</span><i>⤢</i></div>`;d.onclick=()=>{$('#big').src=v.src;$('#lbx').classList.add('on');$('#big').play()};grid.appendChild(d)});
