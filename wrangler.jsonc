@@ -1,7 +1,7 @@
 {
   // Portfolio servi par Cloudflare Workers + KV (pas de crédits).
   // Publier : bash scripts/deploy-cloudflare.sh
-  "name": "rfanekena",
+  "name": "portfolio",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
