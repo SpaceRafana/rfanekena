@@ -1,7 +1,7 @@
 # Le portfolio est maintenant hébergé sur GitHub Pages (sans crédits).
 # Netlify ne sert plus qu'à rediriger l'ancienne adresse.
 [build]
-  command = "mkdir -p dist && echo redirect > dist/index.html"
+  command = "mkdir -p dist && echo redirect > dist/index.html && printf '/*  https://spacerafana.github.io/rfanekena/:splat  301!\n' > dist/_redirects"
   publish = "dist"
 
 [[redirects]]
