@@ -1,3 +1,11 @@
+# Le portfolio est maintenant hébergé sur GitHub Pages (sans crédits).
+# Netlify ne sert plus qu'à rediriger l'ancienne adresse.
 [build]
-  command = "npm run build && cp site/index.html dist/index.html"
+  command = "mkdir -p dist && echo redirect > dist/index.html"
   publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "https://spacerafana.github.io/rfanekena/:splat"
+  status = 301
+  force = true
