@@ -1,9 +1,9 @@
 {
-  // Portfolio statique servi par Cloudflare (Workers Static Assets)
+  // Portfolio servi par Cloudflare Workers + KV (pas de crédits).
+  // Publier : bash scripts/deploy-cloudflare.sh
   "name": "rfanekena",
+  "main": "cloudflare/worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "none"
-  }
+  "workers_dev": true,
+  "kv_namespaces": [{ "binding": "SITE", "id": "84e50793e59142b39a601600daf879c6" }]
 }
